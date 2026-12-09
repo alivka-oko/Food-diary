@@ -6,11 +6,11 @@
 <div class="eyebrow">Простой учёт питания</div><div class="row spread"><h1>Мой дневник</h1><button class="small" id="today">Сегодня</button></div><p class="muted">Без поиска продуктов и лишних действий.</p>
 <div class="row datebar"><button id="prev" aria-label="Предыдущий день">‹</button><input id="date" type="date" aria-label="Дата"><button id="next" aria-label="Следующий день">›</button></div>
 <section class="card"><div class="history" id="history" aria-label="Последние семь дней"></div><p class="muted">Сумма за день</p><div class="total"><span id="k">0</span> <small>ккал</small></div><div class="macros"><div class="macro"><span>Белки</span><strong id="b">0</strong> г</div><div class="macro"><span>Жиры</span><strong id="f">0</strong> г</div><div class="macro"><span>Углеводы</span><strong id="c">0</strong> г</div></div></section>
-<section class="card"><h2>Добавить из ChatGPT</h2><div class="meal"><span class="muted">Приём пищи</span><select id="meal"><option>Завтрак</option><option>Обед</option><option>Ужин</option><option>Перекус</option><option>Без категории</option></select></div><div class="paste-tools"><span class="muted">Скопируй список из чата</span><button id="pasteClipboard" class="small">Вставить</button></div><textarea id="paste" aria-label="Список продуктов" placeholder="Творог | 150г | К66 Б8.5 Ж2 У3.7 /100г&#10;Merci, 2 шт К140 Б1.8 Ж9 У13"></textarea><div id="preview" hidden class="preview"></div><p id="status" class="muted hint" aria-live="polite">По одному продукту на строку. /100г — значения на 100 г; без него — за порцию.</p><div class="actions"><button class="primary" id="add">Добавить список</button><button id="manual">Вручную</button></div></section>
-<section class="card water"><h2>Вода и напитки</h2><div class="total"><span id="water">0</span> <small>мл</small></div><div class="actions"><button data-water="150">+150 мл</button><button data-water="250">+250 мл</button><button data-water="500">+500 мл</button></div><form class="row" id="waterform" style="margin-top:10px"><input type="number" min="1" max="10000" step="1" id="watercustom" placeholder="Свой объём, мл" aria-label="Свой объём в миллилитрах" required><button type="submit">Добавить</button></form><div class="row spread" style="margin-top:8px"><span class="muted" id="waterlog">Нет записей</span><button id="undoWater" class="ghost small">Отменить последнее</button></div><div id="drinklog" class="drinklog"></div><p class="muted" style="margin-top:6px">Калорийные напитки добавляй также в список еды.</p></section>
+<section class="card"><h2>Добавить из ChatGPT</h2><div class="meal"><span class="muted">Приём пищи</span><select id="meal"><option value="">Выбрать при необходимости</option><option>Завтрак</option><option>Обед</option><option>Ужин</option><option>Перекус</option><option>Без категории</option></select></div><div class="paste-tools"><span class="muted">Скопируй список из чата</span><button id="pasteClipboard" class="small">Вставить</button></div><textarea id="paste" aria-label="Список продуктов" placeholder="# Обед&#10;Творог | 150г | 100 | 12.7 | 3 | 5.6"></textarea><div id="preview" hidden class="preview"></div><p id="status" class="muted hint" aria-live="polite">По одному продукту на строку. /100г — значения на 100 г; без него — за порцию.</p><label class="row muted" style="margin-top:10px"><input type="checkbox" id="quickImport" checked> Быстрый импорт при вставке</label><div class="actions"><button class="primary" id="add">Добавить список</button><button id="manual">Вручную</button><button id="undoImport" hidden>Отменить импорт</button></div></section>
+<section class="card water"><h2>Вода и напитки</h2><div class="total"><span id="water">0</span> <small>мл</small></div><div class="actions"><button data-water="150">+150 мл</button><button data-water="250">+250 мл</button><button data-water="500">+500 мл</button></div><form class="row" id="waterform" style="margin-top:10px"><input type="number" min="1" max="10000" step="1" id="watercustom" placeholder="Свой объём, мл" aria-label="Свой объём в миллилитрах" required><button type="submit">Добавить</button></form><div class="row spread" style="margin-top:8px"><span class="muted" id="waterlog">Нет записей</span><button id="undoWater" class="ghost small">Отменить последнее</button></div><div id="drinklog" class="drinklog"></div><p class="muted" style="margin-top:6px">Напитки из импорта могут сразу включать КБЖУ.</p></section>
 <section class="card"><div class="row spread"><h2 style="margin:0">Что съедено</h2><button class="ghost small" id="copyDay">Копировать день</button></div><div id="entries"></div></section>
 <div class="footer"><button class="ghost" id="copyPrompt">Скопировать запрос для ChatGPT</button><button class="ghost" id="export">Резервная копия</button><button class="ghost" id="restore">Восстановить</button><input class="sr" id="restoreFile" type="file" accept="application/json,.json"></div><p class="muted" style="text-align:center" id="storageNote">Записи хранятся на этом устройстве. Для переноса используй резервную копию.</p>
-</main><dialog id="editor" class="dialog"><form id="editForm"><h2 id="editTitle">Добавить продукт</h2><div class="field"><label for="editName">Название</label><input id="editName" required maxlength="200"></div><div class="field"><label for="editMeal">Приём пищи</label><select id="editMeal"><option>Завтрак</option><option>Обед</option><option>Ужин</option><option>Перекус</option><option>Без категории</option></select></div><div class="field"><label for="editWeight">Вес съеденной порции, г (необязательно)</label><input id="editWeight" type="number" min="0.01" max="100000" step="any" placeholder="Например, 150"></div><div class="field"><label for="editBasis">КБЖУ указано</label><select id="editBasis"><option value="portion">За всю порцию</option><option value="100">На 100 г</option></select></div><div class="numbers"><div class="field"><label for="editK">Калории, ккал</label><input id="editK" type="number" min="0" max="100000" step="any" required></div><div class="field"><label for="editB">Белки, г</label><input id="editB" type="number" min="0" max="10000" step="any" required></div><div class="field"><label for="editF">Жиры, г</label><input id="editF" type="number" min="0" max="10000" step="any" required></div><div class="field"><label for="editC">Углеводы, г</label><input id="editC" type="number" min="0" max="10000" step="any" required></div></div><div id="editPreview" class="edit-preview" aria-live="polite"></div><div class="actions"><button type="submit" class="primary">Сохранить</button><button type="button" id="cancelEdit">Отмена</button></div></form></dialog>
+</main><dialog id="importDialog" class="dialog"><h2>Проверить совпадения</h2><p id="conflictSummary" class="muted"></p><div id="conflicts"></div><div class="actions"><button id="confirmImport" class="primary">Сохранить</button><button id="cancelImport">Отмена</button></div></dialog><dialog id="editor" class="dialog"><form id="editForm"><h2 id="editTitle">Добавить продукт</h2><div class="field"><label for="editName">Название</label><input id="editName" required maxlength="200"></div><div class="field"><label for="editMeal">Приём пищи</label><select id="editMeal"><option>Завтрак</option><option>Обед</option><option>Ужин</option><option>Перекус</option><option>Без категории</option></select></div><div class="field"><label for="editWeight">Вес съеденной порции, г (необязательно)</label><input id="editWeight" type="number" min="0.01" max="100000" step="any" placeholder="Например, 150"></div><div class="field"><label for="editBasis">КБЖУ указано</label><select id="editBasis"><option value="portion">За всю порцию</option><option value="100">На 100 г</option></select></div><div class="numbers"><div class="field"><label for="editK">Калории, ккал</label><input id="editK" type="number" min="0" max="100000" step="any" required></div><div class="field"><label for="editB">Белки, г</label><input id="editB" type="number" min="0" max="10000" step="any" required></div><div class="field"><label for="editF">Жиры, г</label><input id="editF" type="number" min="0" max="10000" step="any" required></div><div class="field"><label for="editC">Углеводы, г</label><input id="editC" type="number" min="0" max="10000" step="any" required></div></div><div id="editPreview" class="edit-preview" aria-live="polite"></div><div class="actions"><button type="submit" class="primary">Сохранить</button><button type="button" id="cancelEdit">Отмена</button></div></form></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), KEY='lazy-food-diary-v1', meals=['Завтрак','Обед','Ужин','Перекус','Без категории'];
@@ -19,38 +19,160 @@ const raw=n=>String(Number((Number(n)||0).toFixed(1)));
 const localDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 let data={}, storageOK=true, editing=null;
 try {const saved=localStorage.getItem(KEY);if(saved)data=JSON.parse(saved);if(!data||typeof data!=='object'||Array.isArray(data))data={};localStorage.setItem(KEY,JSON.stringify(data));} catch(e){storageOK=false;$('storageNote').textContent='Локальное сохранение недоступно в этом браузере. Сделай резервную копию перед закрытием.';}
-let day=localDate(new Date());$('date').value=day;const h=new Date().getHours();$('meal').value=h<11?'Завтрак':h<16?'Обед':h<22?'Ужин':'Перекус';
+let day=localDate(new Date());$('date').value=day;$('meal').value='';
 function current(){return data[day]||(data[day]={items:[],water:[]});}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){storageOK=false;$('storageNote').textContent='Не удалось сохранить данные. Сделай резервную копию.';} render();}
+function save(keepUndo=false){if(!keepUndo)undoImport=null;$('undoImport').hidden=!undoImport;try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){storageOK=false;$('storageNote').textContent='Не удалось сохранить данные. Сделай резервную копию.';} render();}
 const keys=['k','b','f','c'];
 function scaled(base,weight){return Object.fromEntries(keys.map(k=>[k,base[k]*weight/100]));}
 function per100(item){return item.base || (item.weight>0?Object.fromEntries(keys.map(k=>[k,item[k]*100/item.weight])):null);}
 function sum(items){return items.reduce((t,x)=>({k:t.k+x.k,b:t.b+x.b,f:t.f+x.f,c:t.c+x.c}),{k:0,b:0,f:0,c:0});}
 function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
-function render(){const d=current(),t=sum(d.items);const hist=$('history');hist.replaceChildren();let end=new Date((day>localDate(new Date())?day:localDate(new Date()))+'T12:00:00');if(day<localDate(new Date(end.getFullYear(),end.getMonth(),end.getDate()-6)))end=new Date(day+'T12:00:00');for(let i=6;i>=0;i--){const dt=new Date(end);dt.setDate(dt.getDate()-i);const date=localDate(dt),btn=el('button');btn.type='button';btn.setAttribute('aria-current',date===day?'date':'false');btn.append(el('span','',dt.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric'})),el('strong','',data[date]?.items?.length?fmt(sum(data[date].items).k):'—'));btn.onclick=()=>setDay(date);hist.append(btn);}const drinks=$('drinklog');drinks.replaceChildren();d.water.forEach((v,i)=>{const btn=el('button','',fmt(v)+' мл ×');btn.setAttribute('aria-label','Удалить напиток '+fmt(v)+' мл');btn.onclick=()=>{d.water.splice(i,1);save();};drinks.append(btn);});for(const x of ['k','b','f','c'])$(x).textContent=fmt(t[x]);$('water').textContent=fmt(d.water.reduce((a,b)=>a+b,0));$('waterlog').textContent=d.water.length?d.water.length+' порц. · последняя '+fmt(d.water.at(-1))+' мл':'Нет записей';$('undoWater').disabled=!d.water.length;$('copyDay').disabled=!d.items.length&&!d.water.length;const root=$('entries');root.replaceChildren();if(!d.items.length){root.append(el('div','empty','Пока нет продуктов за этот день.'));return;}for(const m of meals){const items=d.items.filter(x=>x.meal===m);if(!items.length)continue;const heading=el('div','mealhead');heading.append(el('span','',m),el('span','',fmt(sum(items).k)+' ккал'));root.append(heading);for(const x of items){const row=el('div','item'),left=el('div'),right=el('div','itemright');left.append(el('div','itemname',x.name),el('div','muted',`${x.weight?fmt(x.weight)+' г · ':''}Б ${fmt(x.b)} · Ж ${fmt(x.f)} · У ${fmt(x.c)}`));right.append(el('strong','',fmt(x.k)+' ккал'));const edit=el('button','ghost small','✎');edit.setAttribute('aria-label','Редактировать '+x.name);edit.onclick=()=>openEdit(x);const del=el('button','ghost small','×');del.setAttribute('aria-label','Удалить '+x.name);del.onclick=()=>{if(confirm('Удалить «'+x.name+'»?')){d.items=d.items.filter(y=>y.id!==x.id);save();}};right.append(edit,del);row.append(left,right);root.append(row);}}}
+function render(){const d=current(),t=daySum(d);const hist=$('history');hist.replaceChildren();let end=new Date((day>localDate(new Date())?day:localDate(new Date()))+'T12:00:00');if(day<localDate(new Date(end.getFullYear(),end.getMonth(),end.getDate()-6)))end=new Date(day+'T12:00:00');for(let i=6;i>=0;i--){const dt=new Date(end);dt.setDate(dt.getDate()-i);const date=localDate(dt),btn=el('button');btn.type='button';btn.setAttribute('aria-current',date===day?'date':'false');btn.append(el('span','',dt.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric'})),el('strong','',(data[date]?.items?.length||data[date]?.water?.length)?fmt(daySum(data[date]).k):'—'));btn.onclick=()=>setDay(date);hist.append(btn);}const drinks=$('drinklog');drinks.replaceChildren();d.water.forEach((v,i)=>{const btn=el('button','',drinkName(v)+' · '+fmt(drinkValue(v))+' мл'+(drinkMacros(v).k?' · '+fmt(drinkMacros(v).k)+' ккал':'')+' ×');btn.setAttribute('aria-label','Удалить напиток '+drinkName(v)+' '+fmt(drinkValue(v))+' мл');btn.onclick=()=>{d.water.splice(i,1);save();};drinks.append(btn);});for(const x of ['k','b','f','c'])$(x).textContent=fmt(t[x]);$('water').textContent=fmt(d.water.reduce((a,b)=>a+drinkValue(b),0));$('waterlog').textContent=d.water.length?d.water.length+' порц. · последняя '+fmt(drinkValue(d.water.at(-1)))+' мл':'Нет записей';$('undoWater').disabled=!d.water.length;$('copyDay').disabled=!d.items.length&&!d.water.length;const root=$('entries');root.replaceChildren();if(!d.items.length){root.append(el('div','empty','Пока нет продуктов за этот день.'));return;}for(const m of meals){const items=d.items.filter(x=>x.meal===m);if(!items.length)continue;const heading=el('div','mealhead');heading.append(el('span','',m),el('span','',fmt(sum(items).k)+' ккал'));root.append(heading);for(const x of items){const row=el('div','item'),left=el('div'),right=el('div','itemright');left.append(el('div','itemname',x.name),el('div','muted',`${x.weight?fmt(x.weight)+' г · ':''}Б ${fmt(x.b)} · Ж ${fmt(x.f)} · У ${fmt(x.c)}`));right.append(el('strong','',fmt(x.k)+' ккал'));const edit=el('button','ghost small','✎');edit.setAttribute('aria-label','Редактировать '+x.name);edit.onclick=()=>openEdit(x);const del=el('button','ghost small','×');del.setAttribute('aria-label','Удалить '+x.name);del.onclick=()=>{if(confirm('Удалить «'+x.name+'»?')){d.items=d.items.filter(y=>y.id!==x.id);save();}};right.append(edit,del);row.append(left,right);root.append(row);}}}
 function setDay(v){if(!v)return;day=v;$('date').value=v;render();}
 function moveDate(n){const dt=new Date(day+'T12:00:00');dt.setDate(dt.getDate()+n);setDay(localDate(dt));}
 $('prev').onclick=()=>moveDate(-1);$('next').onclick=()=>moveDate(1);$('today').onclick=()=>setDay(localDate(new Date()));$('date').onchange=e=>setDay(e.target.value);
 const num='(\\d+(?:[.,]\\d+)?)', sep='\\s*[:=]?\\s*', pattern=new RegExp('^(.+?)\\s+[КK]'+sep+num+'\\s*(?:ккал)?\\s*[,;|/]?\\s*[БB]'+sep+num+'\\s*(?:г)?\\s*[,;|/]?\\s*[ЖF]'+sep+num+'\\s*(?:г)?\\s*[,;|/]?\\s*[УUC]'+sep+num+'\\s*(?:г)?\\s*$','i');
-function parse(text){let items=[],bad=[],m=$('meal').value,water=[];for(let line of text.split(/\r?\n/)){line=line.trim().replace(/^[-•*]\s+/,'').replace(/^\d+[.)]\s+/,'').replace(/\*\*/g,'');if(!line||/^```(?:text)?$/i.test(line))continue;const head=meals.find(x=>x.toLowerCase()===line.replace(/:$/,'').toLowerCase());if(head){m=head;continue;}
-const drink=line.match(/^(?:Вода|Напитки):?\s*(\d+(?:[.,]\d+)?)\s*мл$/i);if(drink){const v=Number(drink[1].replace(',','.'));if(v>0&&v<=10000)water.push(v);else bad.push(line);continue;}
-const original=line;const is100=/\s*\/?\s*(?:на\s*)?100\s*г\s*$/i.test(line);if(is100)line=line.replace(/\s*\/?\s*(?:на\s*)?100\s*г\s*$/i,'').trim();const match=line.match(pattern);if(!match){bad.push(original);continue;}const [k,b,f,c]=match.slice(2).map(x=>Number(x.replace(',','.')));const vals={k,b,f,c};if(!keys.every(key=>Number.isFinite(vals[key])&&vals[key]>=0)){bad.push(original);continue;}let name=match[1].trim().replace(/[|:—–]\s*$/,'').trim(),weight=null;const wm=name.match(/(?:\s*\|\s*|\s+|\s*\(\s*)(\d+(?:[.,]\d+)?)\s*г\s*\)?$/i);if(wm){weight=Number(wm[1].replace(',','.'));name=name.slice(0,wm.index).trim().replace(/[|:—–]\s*$/,'').trim();}if(!name||(weight!==null&&(!(weight>0)||weight>100000))||(is100&&!weight)){bad.push(original);continue;}const item={name,meal:m,...vals};if(weight){item.weight=weight;item.base=is100?vals:per100({...vals,weight});Object.assign(item,scaled(item.base,weight));}items.push(item);}return{items,bad,water};}
-function report(){const p=parse($('paste').value),v=$('preview'),s=$('status');v.replaceChildren();v.hidden=!p.items.length&&!p.water.length;for(const x of p.items)v.append(el('div','',`${x.name}${x.weight?' · '+fmt(x.weight)+' г':''} · ${fmt(x.k)} ккал`));if(p.items.length)v.append(el('div','muted',`Всего: ${fmt(sum(p.items).k)} ккал · ${p.items.length} поз.`));if(p.water.length)v.append(el('div','muted','Напитки: '+fmt(p.water.reduce((a,b)=>a+b,0))+' мл'));s.className='muted hint'+(p.bad.length?' error':'');s.textContent=p.bad.length?'Не распознано: '+p.bad.join('\n')+'\nИсправь эти строки, чтобы ничего не потерять.':p.items.length||p.water.length?'Готово к добавлению.':'По одному продукту на строку. /100г — значения на 100 г; без него — за порцию.';return p;}
-$('pasteClipboard').onclick=async()=>{try{const txt=await navigator.clipboard.readText();$('paste').value=txt;report();}catch(e){$('paste').focus();$('status').textContent='Нажми и удерживай поле, затем выбери «Вставить».';}}; $('paste').addEventListener('input',report);$('meal').onchange=report;
+
+function drinkValue(v){return typeof v==='number'?v:v.ml;}
+function drinkName(v){return typeof v==='number'?'Вода':v.name;}
+function drinkMacros(v){return typeof v==='number'?{k:0,b:0,f:0,c:0}:Object.fromEntries(keys.map(k=>[k,v[k]??0]));}
+function daySum(d){return sum([...d.items,...d.water.map(drinkMacros)]);}
+function parse(text, fallback='', today=localDate(new Date())){
+ let items=[],bad=[],water=[],m=fallback,date=today,missingMeal=false;
+ const number=s=>/^\d+(?:[.,]\d+)?$/.test(String(s).trim())?Number(String(s).replace(',','.')):NaN;
+ const valid=(v,max=100000)=>Number.isFinite(v)&&v>=0&&v<=max;
+ const weightOf=s=>{s=s.trim();if(s==='?'||s==='—'||!s)return null;return number(s.replace(/\s*(?:г|g)$/i,''));};
+ const addFood=(name,weight,vals,is100,line)=>{
+   if(!name||name.length>200||!keys.every(k=>valid(vals[k]))||(weight!==null&&(!valid(weight)||weight<=0))||(is100&&!weight)){bad.push(line);return;}
+   if(!m)missingMeal=true;
+   const item={date,name,meal:m,...vals};
+   if(weight){item.weight=weight;item.base=is100?vals:per100({...vals,weight});if(is100)Object.assign(item,scaled(vals,weight));}
+   if(!keys.every(k=>valid(item[k],1e8))){bad.push(line);return;}
+   items.push(item);
+ };
+ for(let line of text.split(/\r?\n/)){
+   line=line.trim().replace(/^[-•*]\s+/,'').replace(/^\d+[.)]\s+/,'').replace(/\*\*/g,'');
+   if(!line||/^ *```(?:text|plaintext)?\s*$/i.test(line))continue;
+   const original=line;
+   if(/^@(?:\d|дата)/i.test(line)){
+     const match=line.match(/^@(\d{2})\.(\d{2})\.(\d{4})$/)||line.match(/^@(\d{4})-(\d{2})-(\d{2})$/);
+     if(!match){bad.push(original);continue;}
+     const candidate=match[1].length===4?match.slice(1).join('-'):[match[3],match[2],match[1]].join('-');
+     const dt=new Date(candidate+'T12:00:00');
+     if(!Number.isFinite(dt.getTime())||localDate(dt)!==candidate){bad.push(original);continue;}
+     date=candidate;m=fallback;continue;
+   }
+   const head=meals.find(x=>x.toLowerCase()===line.replace(/^#+\s*/,'').replace(/:$/,'').trim().toLowerCase());
+   if(head){m=head;continue;}
+   const parts=line.split('|').map(s=>s.trim());
+   if(/^@drink$/i.test(parts[0])){
+     const ml=number((parts[2]||'').replace(/\s*(?:мл|ml)$/i,''));
+     const vals=parts.length===7?Object.fromEntries(keys.map((k,i)=>[k,number(parts[i+3])])):{k:0,b:0,f:0,c:0};
+     if(![3,7].includes(parts.length)||!parts[1]||parts[1].length>200||!valid(ml,10000)||!ml||!keys.every(k=>valid(vals[k]))){bad.push(original);continue;}
+     water.push({date,name:parts[1],ml,...vals});continue;
+   }
+   const drink=line.match(/^(Вода|Напитки|Чай|Кофе):?\s*(\d+(?:[.,]\d+)?)\s*мл$/i);
+   if(drink){const ml=number(drink[2]);if(valid(ml,10000)&&ml>0)water.push({date,name:drink[1],ml,k:0,b:0,f:0,c:0});else bad.push(original);continue;}
+   const is100=/\s*(?:\/\s*100|на\s+100)\s*г\s*$/i.test(line);
+   if(is100)line=line.replace(/\s*(?:\/\s*100|на\s+100)\s*г\s*$/i,'').trim();
+   const fields=line.split('|').map(s=>s.trim());
+   if(fields.length===6){
+     addFood(fields[0],weightOf(fields[1]),Object.fromEntries(keys.map((k,i)=>[k,number(fields[i+2])])),is100,original);continue;
+   }
+   const match=line.match(pattern);
+   if(!match){bad.push(original);continue;}
+   const vals=Object.fromEntries(keys.map((k,i)=>[k,number(match[i+2])]));
+   let name=match[1].trim().replace(/[|:—–]\s*$/,'').trim(),weight=null;
+   const wm=name.match(/(?:\s*\|\s*|\s+|\s*\(\s*)(\d+(?:[.,]\d+)?)\s*г\s*\)?$/i);
+   if(wm){weight=number(wm[1]);name=name.slice(0,wm.index).trim().replace(/[|:—–]\s*$/,'').trim();}
+   addFood(name,weight,vals,is100,original);
+ }
+ return {items,bad,water,missingMeal};
+}
+const normalize=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[«»"'.,]/g,'').replace(/\s+/g,' ').trim();
+const close=(a,b)=>Math.abs(a-b)<.051;
+function planImport(p,source){
+ const used=new Set(),plan=[];
+ for(const [kind,rows] of [['items',p.items],['water',p.water]])for(const {date,...x} of rows){
+   const pool=source[date]?.[kind]||[];
+   const same=y=>kind==='items'?normalize(y.name)===normalize(x.name)&&y.meal===x.meal:normalize(drinkName(y))===normalize(x.name);
+   const exact=y=>kind==='items'?keys.every(k=>close(y[k],x[k]))&&(y.weight==null&&x.weight==null||y.weight!=null&&x.weight!=null&&close(y.weight,x.weight)):close(drinkValue(y),x.ml)&&keys.every(k=>close(drinkMacros(y)[k],x[k]));
+   const matches=pool.map((y,i)=>({y,i,key:date+'|'+kind+'|'+i})).filter(q=>!used.has(q.key)&&same(q.y));
+   // Identical drinks are ambiguous; different volumes of the same drink are ordinary new portions.
+   const match=matches.find(q=>exact(q.y))||(kind==='items'?matches[0]:undefined);
+   if(match)used.add(match.key);
+   plan.push({kind,date,x,match,action:match?(exact(match.y)?'skip':'replace'):'add'});
+ }
+ return plan;
+}
+function report(){
+ const p=parse($('paste').value,$('meal').value),v=$('preview'),s=$('status');
+ v.replaceChildren();v.hidden=!p.items.length&&!p.water.length;
+ for(const x of p.items)v.append(el('div','',x.date+' · '+(x.meal||'Выбери приём пищи')+' · '+x.name+(x.weight?' · '+fmt(x.weight)+' г':'')+' · '+fmt(x.k)+' ккал'));
+ for(const x of p.water)v.append(el('div','',x.date+' · '+x.name+' · '+fmt(x.ml)+' мл'+(x.k?' · '+fmt(x.k)+' ккал':'')));
+ if(p.items.length||p.water.length)v.append(el('div','muted','Всего: '+fmt(sum([...p.items,...p.water]).k)+' ккал · '+(p.items.length+p.water.length)+' поз.'));
+ s.className='muted hint'+(p.bad.length?' error':'');
+ s.textContent=p.bad.length?'Не распознано: '+p.bad.join('\n')+'\nИсправь эти строки, чтобы ничего не потерять.':p.missingMeal?'Выбери приём пищи для строк без заголовка.':p.items.length||p.water.length?'Готово к добавлению.':'Название | вес | К | Б | Ж | У — за порцию. Без даты — сегодня.';
+ $('add').disabled=!!(p.bad.length||p.missingMeal||!p.items.length&&!p.water.length);
+ return p;
+}
+let undoImport=null;
+function commitImport(plan){
+ const active=plan.filter(q=>q.action!=='skip');
+ $('importDialog').close();
+ if(!active.length){$('paste').value='';report();$('status').textContent='Все совпадения пропущены.';return;}
+ const dates=[...new Set(active.map(q=>q.date))];
+ const before=Object.fromEntries(dates.map(date=>[date,data[date]?JSON.parse(JSON.stringify(data[date])):null]));
+ for(const q of active){
+   const d=data[q.date]||(data[q.date]={items:[],water:[]});
+   const entry={...q.x};if(q.kind==='items')entry.id=q.action==='replace'?q.match.y.id:uid();
+   if(q.action==='replace')d[q.kind][q.match.i]=entry;else d[q.kind].push(entry);
+ }
+ undoImport={before};
+ setDay(dates.at(-1));$('paste').value='';report();
+ save(true);$('status').textContent='Сохранено: '+active.length+' поз. · пропущено: '+(plan.length-active.length);$('status').className='hint muted ok';
+}
+function startImport(){
+ const p=report();if(p.bad.length||p.missingMeal||!p.items.length&&!p.water.length)return;
+ const plan=planImport(p,data);
+ if(!plan.some(q=>q.match)){commitImport(plan);return;}
+ const root=$('conflicts');root.replaceChildren();
+ for(const q of plan.filter(q=>q.match)){
+   const wrap=el('div','preview'),old=q.match.y;
+   wrap.append(el('strong','',q.x.name),el('div','muted',q.date+(q.x.meal?' · '+q.x.meal:'')));
+   const desc=q.kind==='items'?'Было: '+fmt(old.k)+' ккал, '+(old.weight?fmt(old.weight)+' г':'вес неизвестен')+' → '+fmt(q.x.k)+' ккал, '+(q.x.weight?fmt(q.x.weight)+' г':'вес неизвестен'):'Уже записано: '+fmt(drinkValue(old))+' мл';
+   wrap.append(el('div','',desc));
+   const select=el('select');select.setAttribute('aria-label','Действие для '+q.x.name);
+   for(const [value,title] of [['skip','Пропустить'],['replace','Заменить существующую'],['add','Добавить новую порцию']]){const opt=el('option','',title);opt.value=value;select.append(opt);}
+   select.value=q.action;select.onchange=()=>q.action=select.value;wrap.append(select);root.append(wrap);
+ }
+ $('conflictSummary').textContent='Новых записей: '+plan.filter(q=>!q.match).length+'. Проверь совпадения.';
+ $('confirmImport').onclick=()=>commitImport(plan);$('importDialog').showModal();
+}
+function receiveText(txt){$('paste').value=txt;const p=report();if($('quickImport').checked&&!p.bad.length&&!p.missingMeal&&(p.items.length||p.water.length))startImport();}
+$('pasteClipboard').onclick=async()=>{try{receiveText(await navigator.clipboard.readText());}catch(e){$('paste').focus();$('status').textContent='Нажми и удерживай поле, затем выбери «Вставить».';}};
+$('paste').addEventListener('paste',e=>{const txt=e.clipboardData?.getData('text/plain');if(txt&&$('quickImport').checked){e.preventDefault();receiveText(txt);}});
+$('paste').addEventListener('input',report);$('meal').onchange=report;
+try{$('quickImport').checked=localStorage.getItem('food-diary-quick')!=='off';}catch(e){}
+$('quickImport').onchange=()=>{try{localStorage.setItem('food-diary-quick',$('quickImport').checked?'on':'off');}catch(e){}};
 function uid(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);}
-$('add').onclick=()=>{const p=report();if(p.bad.length||(!p.items.length&&!p.water.length))return;const d=current();const duplicate=p.items.some(x=>d.items.some(y=>x.name===y.name&&x.meal===y.meal&&Math.abs(x.k-y.k)<.01&&x.weight===y.weight));if(duplicate&&!confirm('Похожая запись уже есть за этот день. Добавить повторно?'))return;d.items.push(...p.items.map(x=>({...x,id:uid()})));d.water.push(...p.water);$('paste').value='';report();$('status').textContent='Добавлено: '+p.items.length+' поз.'+(p.water.length?' · напитки '+fmt(p.water.reduce((a,b)=>a+b,0))+' мл':'');$('status').className='hint muted ok';save();};
+$('add').onclick=startImport;
+$('cancelImport').onclick=()=>$('importDialog').close();
+$('undoImport').onclick=()=>{if(!undoImport)return;for(const [date,old] of Object.entries(undoImport.before)){if(old)data[date]=old;else delete data[date];}undoImport=null;save();$('status').textContent='Последний импорт отменён.';};
 const editFields=[['editK','k'],['editB','b'],['editF','f'],['editC','c']];
 let previousBasis='portion';
 function getEditVals(){return Object.fromEntries(editFields.map(([id,key])=>[key,Number($(id).value)]));}
 function showEditTotal(){const w=Number($('editWeight').value),basis=$('editBasis').value,vals=getEditVals();$('editWeight').required=basis==='100';if(basis==='100'&&!(w>0)){$('editPreview').textContent='Укажи вес порции для расчёта.';return;}const t=basis==='100'?scaled(vals,w):vals;$('editPreview').textContent=`За порцию: ${fmt(t.k)} ккал · Б ${fmt(t.b)} · Ж ${fmt(t.f)} · У ${fmt(t.c)}`;}
-function openEdit(x){editing=x?.id||null;$('editTitle').textContent=x?'Редактировать продукт':'Добавить продукт';$('editName').value=x?.name||'';$('editMeal').value=x?.meal||$('meal').value;$('editWeight').value=x?.weight??'';const base=x&&per100(x);$('editBasis').value=base?'100':'portion';previousBasis=$('editBasis').value;for(const [id,key] of editFields)$(id).value=base?Number(base[key].toFixed(6)):x?.[key]??'';showEditTotal();$('editor').showModal();}
+function openEdit(x){editing=x?.id||null;$('editTitle').textContent=x?'Редактировать продукт':'Добавить продукт';$('editName').value=x?.name||'';$('editMeal').value=x?.meal||$('meal').value||'Без категории';$('editWeight').value=x?.weight??'';const base=x&&per100(x);$('editBasis').value=base?'100':'portion';previousBasis=$('editBasis').value;for(const [id,key] of editFields)$(id).value=base?Number(base[key].toFixed(6)):x?.[key]??'';showEditTotal();$('editor').showModal();}
 $('editBasis').onchange=()=>{const mode=$('editBasis').value,w=Number($('editWeight').value);if(mode!==previousBasis&&w>0){for(const [id] of editFields){if($(id).value!=='')$(id).value=Number((Number($(id).value)*(mode==='100'?100/w:w/100)).toFixed(6));}}previousBasis=mode;showEditTotal();};for(const id of ['editWeight',...editFields.map(x=>x[0])])$(id).oninput=showEditTotal;
 $('manual').onclick=()=>openEdit();$('cancelEdit').onclick=()=>$('editor').close();$('editForm').onsubmit=e=>{e.preventDefault();const w=Number($('editWeight').value),basis=$('editBasis').value,vals=getEditVals();const x={id:editing||uid(),name:$('editName').value.trim(),meal:$('editMeal').value,...vals};if(!x.name||!keys.every(k=>Number.isFinite(vals[k])&&vals[k]>=0)||(basis==='100'&&!(w>0)))return;if(w>0){x.weight=w;x.base=basis==='100'?vals:per100({...vals,weight:w});Object.assign(x,scaled(x.base,w));}const d=current();if(editing)d.items=d.items.map(y=>y.id===editing?x:y);else d.items.push(x);$('editor').close();save();};
-function water(n){if(Number.isFinite(n)&&n>0){current().water.push(n);save();}}document.querySelectorAll('[data-water]').forEach(x=>x.onclick=()=>water(Number(x.dataset.water)));$('waterform').onsubmit=e=>{e.preventDefault();water(Number($('watercustom').value));$('watercustom').value='';};$('undoWater').onclick=()=>{current().water.pop();save();};
+function water(n){if(Number.isFinite(n)&&n>0&&n<=10000){current().water.push(n);save();}}document.querySelectorAll('[data-water]').forEach(x=>x.onclick=()=>water(Number(x.dataset.water)));$('waterform').onsubmit=e=>{e.preventDefault();water(Number($('watercustom').value));$('watercustom').value='';};$('undoWater').onclick=()=>{current().water.pop();save();};
 async function copy(txt){try{await navigator.clipboard.writeText(txt);return true;}catch(e){const t=el('textarea');t.value=txt;document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();if(!ok)prompt('Скопируй текст:',txt);return ok;}}
-$('copyPrompt').onclick=async()=>{if(await copy('Посчитай КБЖУ за фактически съеденные порции. Если вес неизвестен, оцени его и сообщи допущения отдельно. В конце дай список для импорта: один продукт на строку, без таблицы, итогов и комментариев внутри списка. Формат с известным или оценённым весом: Название | 150г | К66 Б8.5 Ж2 У3.7 /100г (все значения на 100 г). Если вес оценить невозможно, формат за всю порцию: Название К100 Б12.7 Ж3 У5.6 (без /100г). Используй отдельные заголовки Завтрак, Обед, Ужин или Перекус. Если указан объём питья, добавь строку Вода 250 мл. Не дублируй ранее добавленные продукты.'))$('copyPrompt').textContent='Запрос скопирован';};
-$('copyDay').onclick=async()=>{const d=current();let lines=[];for(const m of meals){const items=d.items.filter(x=>x.meal===m);if(items.length){lines.push(m);for(const x of items)lines.push(x.weight&&per100(x)?`${x.name} | ${x.weight}г | К${Number(per100(x).k.toFixed(6))} Б${Number(per100(x).b.toFixed(6))} Ж${Number(per100(x).f.toFixed(6))} У${Number(per100(x).c.toFixed(6))} /100г`:`${x.name} К${raw(x.k)} Б${raw(x.b)} Ж${raw(x.f)} У${raw(x.c)}`);}}if(d.water.length)lines.push('Напитки: '+raw(d.water.reduce((a,b)=>a+b,0))+' мл');if(await copy(lines.join('\n')))$('copyDay').textContent='Скопировано';};
+
+const promptText='Ты мой подсчётчик КБЖУ. По описанию или фото еды оцени вес и КБЖУ за фактически съеденную порцию, поясни допущения отдельно. После каждого расчёта дай отдельный копируемый текстовый блок только с новыми продуктами текущего приёма пищи; весь день — только по запросу. Формат:\n# Обед\nНазвание | 150г | 100 | 12.7 | 3 | 5.6\nПоля: название, вес, калории, белки, жиры, углеводы. КБЖУ за порцию, не на 100 г. Если вес нельзя оценить, укажи ?. Заголовки: Завтрак, Обед, Ужин, Перекус, Без категории. Для прошлой даты добавь @ДД.ММ.ГГГГ первой строкой. Для напитков: @drink | Чай | 250; с калориями: @drink | Кофе с молоком | 200 | 60 | 3 | 2 | 7. Не дублируй напиток с калориями в строке еды. Не добавляй итоги и пояснения внутрь блока.';
+$('copyPrompt').onclick=async()=>{if(await copy(promptText))$('copyPrompt').textContent='Запрос скопирован';};
+$('copyDay').onclick=async()=>{const d=current(),lines=['@'+day.split('-').reverse().join('.')];for(const m of meals){const items=d.items.filter(x=>x.meal===m);if(items.length){lines.push('# '+m);for(const x of items)lines.push([x.name,x.weight?Number(x.weight.toFixed(6))+'г':'?',...keys.map(k=>Number(x[k].toFixed(6)))].join(' | '));}}for(const x of d.water)lines.push(['@drink',drinkName(x),drinkValue(x),...keys.map(k=>drinkMacros(x)[k])].join(' | '));if(await copy(lines.join('\n')))$('copyDay').textContent='Скопировано';};
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,days:data},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='food-diary-'+localDate(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);};
-$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const obj=JSON.parse(await file.text());if(obj.version!==1||!obj.days||typeof obj.days!=='object'||Array.isArray(obj.days))throw Error();for(const [date,d] of Object.entries(obj.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(d.items)||!Array.isArray(d.water)||!d.items.every(x=>typeof x.name==='string'&&typeof x.id==='string'&&meals.includes(x.meal)&&['k','b','f','c'].every(k=>Number.isFinite(x[k])&&x[k]>=0))||!d.water.every(x=>Number.isFinite(x)&&x>0))throw Error();}if(confirm('Восстановить резервную копию? Текущие записи будут заменены.')){data=obj.days;save();}}catch(e){alert('Не удалось прочитать резервную копию.');}finally{e.target.value='';}};
-render();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const obj=JSON.parse(await file.text());if(obj.version!==1||!obj.days||typeof obj.days!=='object'||Array.isArray(obj.days))throw Error();for(const [date,d] of Object.entries(obj.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(d.items)||!Array.isArray(d.water)||!d.items.every(x=>typeof x.name==='string'&&typeof x.id==='string'&&meals.includes(x.meal)&&['k','b','f','c'].every(k=>Number.isFinite(x[k])&&x[k]>=0))||!d.water.every(x=>Number.isFinite(drinkValue(x))&&drinkValue(x)>0&&drinkValue(x)<=10000&&(typeof x==='number'||typeof x.name==='string'&&keys.every(k=>Number.isFinite(x[k]??0)&&(x[k]??0)>=0))))throw Error();}if(confirm('Восстановить резервную копию? Текущие записи будут заменены.')){data=obj.days;save();}}catch(e){alert('Не удалось прочитать резервную копию.');}finally{e.target.value='';}};
+render();report();if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
